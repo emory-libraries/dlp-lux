@@ -8,4 +8,8 @@ div.card-header {
   color: $gold;
 }
 
-.resolution-download-restriction { font-weight: $font-weight-bold }
+.resolution-download-restriction,
+.transcript-download-announcement {
+  font-weight: $font-weight-bold;
+}
+

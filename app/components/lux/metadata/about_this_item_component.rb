@@ -13,6 +13,10 @@ module Lux
         sanitize(helpers.resolution_download_restriction(@document))
       end
 
+      def announce_full_transcript_download_option
+        sanitize(helpers.full_transcript_download_option(@document))
+      end
+
       def before_render
         @document_presenter = helpers.document_presenter(@document)
         @fields = ::AboutThisItemPresenter.new(
