@@ -239,4 +239,20 @@ RSpec.describe "View a Work", type: :system, js: false, clean: true do
       end
     end
   end
+
+  describe 'full text download option announcement' do
+    let(:announcement) do
+      'This item contains a full transcript of the content. Click on the Download icon above for more options.'
+    end
+
+    context 'when rendered transcript id is present' do
+      let(:work_attributes) { CURATE_GENERIC_WORK.dup.merge!(rendered_transcript_id_ssi: 'abc123') }
+
+      it('has the expected announcement') { expect(page).to have_content(announcement) }
+    end
+
+    context 'when rendered transcript id is absent' do
+      it('lacks the expected announcement') { expect(page).not_to have_content(announcement) }
+    end
+  end
 end

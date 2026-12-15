@@ -11,4 +11,11 @@ module AboutThisItemHelper
       </p>"
     end
   end
+
+  def full_transcript_download_option(document)
+    return if document['rendered_transcript_id_ssi'].blank?
+    "<p class='transcript-download-announcement'>
+      This item contains a full transcript of the content. Click on the Download icon above for more options.
+    </p>"
+  end
 end
